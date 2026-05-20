@@ -3,7 +3,8 @@
     "allow": [
       "Bash(grep -v \"^[^a-zA-ZáéíóúÁÉÍÓÚñÑ]*$\")",
       "Bash(pdftotext \"/Users/Jose/Sites/terapias-integrales/hoja de vida/Curriculum_actual_2021.pdf\" -)",
-      "Bash(python3 *)"
+      "Bash(python3 *)",
+      "Bash(git *)"
     ]
   }
 }
