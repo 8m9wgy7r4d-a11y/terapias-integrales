@@ -134,6 +134,9 @@
     }
     .nav-link:hover::after { width: 60%; }
 
+    /* Hero title — Framer Motion controls this, start hidden */
+    #hero-title { opacity: 0; transform: translateY(50px); }
+
     /* Parallax */
     #parallax-img { will-change: transform; transition: transform .1s linear; }
 
@@ -169,6 +172,33 @@
     .orb-a { animation: orb-drift-a 20s ease-in-out infinite, orb-pulse  9s ease-in-out infinite; }
     .orb-b { animation: orb-drift-b 26s ease-in-out infinite, orb-pulse 12s ease-in-out infinite 3s; }
     .orb-c { animation: orb-drift-a 32s ease-in-out infinite reverse, orb-pulse 15s ease-in-out infinite 6s; }
+
+    /* ── Gallery4 Carousel ── */
+    .g4-track { display:flex; transition:transform .65s cubic-bezier(0.22,1,0.36,1); will-change:transform; }
+    .g4-slide { flex:0 0 100%; position:relative; overflow:hidden; }
+    .g4-nav-btn {
+      position:absolute; top:50%; transform:translateY(-50%); z-index:10;
+      width:48px; height:48px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(11,13,16,.60); border:1px solid rgba(255,255,255,.15);
+      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+      color:var(--bone); cursor:pointer;
+      transition:background .2s, border-color .2s;
+    }
+    .g4-nav-btn:hover { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.30); }
+    .g4-nav-btn.prev { left:-24px; }
+    .g4-nav-btn.next { right:-24px; }
+    @media (max-width:640px) {
+      .g4-nav-btn.prev { left:12px; }
+      .g4-nav-btn.next { right:12px; }
+    }
+    .g4-dots { display:flex; gap:8px; justify-content:center; margin-top:20px; }
+    .g4-dot  {
+      height:6px; width:6px; border-radius:3px; border:none; cursor:pointer;
+      background:rgba(255,255,255,.20);
+      transition:background .3s, width .35s cubic-bezier(0.22,1,0.36,1);
+    }
+    .g4-dot.active { background:var(--teal-soft); width:28px; }
   </style>
 </head>
 <body>
@@ -232,13 +262,16 @@
     <source src="assets/hero-loop.mp4" type="video/mp4">
   </video>
 
+  <!-- Base tint keeps overall scene from being too bright -->
+  <div class="absolute inset-0" style="background:rgba(11,13,16,.40)"></div>
+  <!-- Directional gradient — deepens at the bottom where the title lives -->
   <div class="absolute inset-0"
-       style="background:linear-gradient(to bottom,rgba(11,13,16,.35) 0%,rgba(11,13,16,.1) 45%,rgba(11,13,16,.82) 100%)"></div>
+       style="background:linear-gradient(to bottom,rgba(11,13,16,.10) 0%,rgba(11,13,16,.25) 50%,rgba(11,13,16,.88) 100%)"></div>
 
   <div class="relative z-10 h-full flex flex-col justify-end pb-16 lg:pb-24 px-6 lg:px-16 max-w-7xl mx-auto">
     <div class="max-w-3xl">
       <p class="eyebrow mb-5 sr sr-d1" style="color:var(--cyan-soft);font-size:.85rem;letter-spacing:.2em;text-shadow:0 1px 12px rgba(0,0,0,.7)">— Terapia Ocupacional Especializada</p>
-      <h1 class="font-display font-bold leading-tight mb-6 sr sr-d2"
+      <h1 id="hero-title" class="font-display font-bold leading-tight mb-6"
           style="font-size:clamp(2.4rem,5vw,4.4rem);color:var(--warm)">
         Devolvemos<br>
         <span class="grad-teal">independencia</span><br>
@@ -268,6 +301,50 @@
     </div>
   </div>
   <div id="hero-sentinel" style="position:absolute;bottom:0;height:1px;width:1px"></div>
+</section>
+
+
+<!-- ════════════════════ S0 — MISSION STATEMENT (video bg) ════════════════════ -->
+<section id="mission-statement" class="relative w-full overflow-hidden" style="height:100svh;min-height:560px">
+
+  <video class="vid-layer" autoplay muted loop playsinline preload="auto" width="1920" height="1080">
+    <source src="assets/background.mp4" type="video/mp4">
+  </video>
+
+  <!-- WCAG double-layer overlay -->
+  <div class="absolute inset-0" style="background:rgba(11,13,16,.40)"></div>
+  <div class="absolute inset-0"
+       style="background:linear-gradient(to bottom,rgba(11,13,16,.10) 0%,rgba(11,13,16,.30) 50%,rgba(11,13,16,.88) 100%)"></div>
+
+  <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-6 lg:px-16 max-w-4xl mx-auto">
+    <p class="eyebrow mb-6 sr" style="color:var(--teal-soft);font-size:.8rem;letter-spacing:.22em">— Nuestra filosofía</p>
+    <h2 class="font-display font-bold leading-tight mb-8 sr sr-d1"
+        style="font-size:clamp(2rem,4.5vw,3.8rem);color:var(--warm)">
+      La verdadera rehabilitación<br>
+      ocurre en tu <span class="grad-teal">propio entorno</span>
+    </h2>
+    <p class="text-base lg:text-lg leading-relaxed mb-10 sr sr-d2"
+       style="color:var(--bone-dim);max-width:560px">
+      No tratamos diagnósticos — acompañamos personas. Cada intervención parte de quién eres, dónde vives y qué actividades le dan sentido a tu vida.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-10 sr sr-d3">
+      <div class="text-center">
+        <p class="font-display font-bold text-4xl grad-teal">+500</p>
+        <p class="eyebrow mt-1" style="font-size:.65rem;color:var(--bone-dim)">pacientes acompañados</p>
+      </div>
+      <div class="w-px h-10 hidden sm:block" style="background:rgba(255,255,255,.1)"></div>
+      <div class="text-center">
+        <p class="font-display font-bold text-4xl grad-gold">12+</p>
+        <p class="eyebrow mt-1" style="font-size:.65rem;color:var(--bone-dim)">años de experiencia</p>
+      </div>
+      <div class="w-px h-10 hidden sm:block" style="background:rgba(255,255,255,.1)"></div>
+      <div class="text-center">
+        <p class="font-display font-bold text-4xl grad-teal">98%</p>
+        <p class="eyebrow mt-1" style="font-size:.65rem;color:var(--bone-dim)">satisfacción de pacientes</p>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 
@@ -316,70 +393,145 @@
 <div class="divider"></div>
 
 
-<!-- ════════════════════ S2 — THERAPY PROCESS ════════════════════ -->
+<!-- ════════════════════ S2 — THERAPY PROCESS (Gallery4) ════════════════════ -->
 <section id="therapy-process" class="relative py-24 lg:py-32 overflow-hidden" style="background:var(--ink)">
   <div class="orb orb-b" style="width:500px;height:500px;top:-100px;right:-100px;background:radial-gradient(circle,rgba(42,122,130,.09),transparent 70%)"></div>
   <div class="orb orb-c" style="width:420px;height:420px;bottom:-80px;left:10%;background:radial-gradient(circle,rgba(90,172,180,.06),transparent 70%)"></div>
   <div class="max-w-7xl mx-auto px-6 lg:px-12">
-    <div class="text-center max-w-2xl mx-auto mb-16">
+
+    <!-- Section header -->
+    <div class="text-center max-w-2xl mx-auto mb-14">
       <p class="eyebrow mb-4 sr" style="color:var(--gold-soft)">— Nuestro proceso</p>
       <h2 class="font-display font-bold text-3xl lg:text-4xl leading-tight mb-5 sr sr-d1" style="color:var(--warm)">Cinco pasos hacia tu independencia</h2>
       <p class="text-base leading-relaxed sr sr-d2" style="color:var(--bone-dim)">Un camino estructurado, centrado en ti, con objetivos medibles en cada etapa.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-5 gap-5">
+    <!-- Gallery4 Carousel -->
+    <div class="g4-wrapper sr sr-d3">
+      <!-- Outer: positions nav buttons; inner clip: hides slide overflow -->
+      <div style="position:relative">
+        <div style="overflow:hidden;border-radius:1.5rem;box-shadow:0 40px 80px rgba(0,0,0,.55)">
+          <div class="g4-track" id="g4-track">
 
-      <!-- Step 1 -->
-      <div class="glass rounded-2xl p-6 sr sr-d1">
-        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(42,122,130,.15)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal-soft)" stroke-width="1.6"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <div class="font-display font-bold text-5xl mb-2" style="color:rgba(90,172,180,.1)">01</div>
-        <h3 class="font-display font-semibold text-base mb-2" style="color:var(--warm)">Evaluación Inicial</h3>
-        <p class="text-xs leading-relaxed" style="color:var(--bone-dim)">Análisis profundo de tus capacidades funcionales, entorno y metas de vida.</p>
+            <!-- ── Slide 1: Evaluación Inicial ── -->
+            <div class="g4-slide" style="height:clamp(480px,65vh,680px)">
+              <img src="assets/paso-1.jpg"
+                   alt="Evaluación Inicial" loading="lazy"
+                   class="absolute inset-0 w-full h-full object-cover">
+              <!-- WCAG double-layer overlay -->
+              <div class="absolute inset-0" style="background:rgba(11,13,16,.40)"></div>
+              <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(11,13,16,.08) 0%,rgba(11,13,16,.28) 55%,rgba(11,13,16,.90) 100%)"></div>
+              <!-- Content -->
+              <div class="absolute inset-0 flex flex-col justify-end p-8 lg:p-14">
+                <div class="font-display font-bold select-none" aria-hidden="true"
+                     style="font-size:clamp(5rem,11vw,9rem);line-height:1;color:rgba(90,172,180,.11);margin-bottom:-.5rem">01</div>
+                <p class="eyebrow mb-3" style="font-size:.75rem;color:var(--teal-soft);letter-spacing:.22em">— Paso 01</p>
+                <h3 class="font-display font-bold leading-tight mb-3"
+                    style="font-size:clamp(1.6rem,3vw,2.5rem);color:var(--warm)">Evaluación Inicial</h3>
+                <p class="text-base leading-relaxed" style="color:var(--bone-dim);max-width:540px">
+                  Análisis profundo de tus capacidades funcionales, entorno y metas de vida.
+                </p>
+              </div>
+            </div>
+
+            <!-- ── Slide 2: Fijación de Metas ── -->
+            <div class="g4-slide" style="height:clamp(480px,65vh,680px)">
+              <img src="assets/paso-2.jpg"
+                   alt="Fijación de Metas" loading="lazy"
+                   class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0" style="background:rgba(11,13,16,.40)"></div>
+              <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(11,13,16,.08) 0%,rgba(11,13,16,.28) 55%,rgba(11,13,16,.90) 100%)"></div>
+              <div class="absolute inset-0 flex flex-col justify-end p-8 lg:p-14">
+                <div class="font-display font-bold select-none" aria-hidden="true"
+                     style="font-size:clamp(5rem,11vw,9rem);line-height:1;color:rgba(90,172,180,.11);margin-bottom:-.5rem">02</div>
+                <p class="eyebrow mb-3" style="font-size:.75rem;color:var(--teal-soft);letter-spacing:.22em">— Paso 02</p>
+                <h3 class="font-display font-bold leading-tight mb-3"
+                    style="font-size:clamp(1.6rem,3vw,2.5rem);color:var(--warm)">Fijación de Metas</h3>
+                <p class="text-base leading-relaxed" style="color:var(--bone-dim);max-width:540px">
+                  Definimos objetivos SMART contigo, priorizando lo que más importa en tu vida diaria.
+                </p>
+              </div>
+            </div>
+
+            <!-- ── Slide 3: Plan Individualizado ── -->
+            <div class="g4-slide" style="height:clamp(480px,65vh,680px)">
+              <img src="assets/paso-3.jpg"
+                   alt="Plan Individualizado" loading="lazy"
+                   class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0" style="background:rgba(11,13,16,.40)"></div>
+              <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(11,13,16,.08) 0%,rgba(11,13,16,.28) 55%,rgba(11,13,16,.90) 100%)"></div>
+              <div class="absolute inset-0 flex flex-col justify-end p-8 lg:p-14">
+                <div class="font-display font-bold select-none" aria-hidden="true"
+                     style="font-size:clamp(5rem,11vw,9rem);line-height:1;color:rgba(90,172,180,.11);margin-bottom:-.5rem">03</div>
+                <p class="eyebrow mb-3" style="font-size:.75rem;color:var(--teal-soft);letter-spacing:.22em">— Paso 03</p>
+                <h3 class="font-display font-bold leading-tight mb-3"
+                    style="font-size:clamp(1.6rem,3vw,2.5rem);color:var(--warm)">Plan Individualizado</h3>
+                <p class="text-base leading-relaxed" style="color:var(--bone-dim);max-width:540px">
+                  Diseñamos un programa de intervención único, basado en evidencia científica.
+                </p>
+              </div>
+            </div>
+
+            <!-- ── Slide 4: Sesiones Terapéuticas ── -->
+            <div class="g4-slide" style="height:clamp(480px,65vh,680px)">
+              <img src="assets/paso-4.jpg"
+                   alt="Sesiones Terapéuticas" loading="lazy"
+                   class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0" style="background:rgba(11,13,16,.40)"></div>
+              <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(11,13,16,.08) 0%,rgba(11,13,16,.28) 55%,rgba(11,13,16,.90) 100%)"></div>
+              <div class="absolute inset-0 flex flex-col justify-end p-8 lg:p-14">
+                <div class="font-display font-bold select-none" aria-hidden="true"
+                     style="font-size:clamp(5rem,11vw,9rem);line-height:1;color:rgba(90,172,180,.11);margin-bottom:-.5rem">04</div>
+                <p class="eyebrow mb-3" style="font-size:.75rem;color:var(--teal-soft);letter-spacing:.22em">— Paso 04</p>
+                <h3 class="font-display font-bold leading-tight mb-3"
+                    style="font-size:clamp(1.6rem,3vw,2.5rem);color:var(--warm)">Sesiones Terapéuticas</h3>
+                <p class="text-base leading-relaxed" style="color:var(--bone-dim);max-width:540px">
+                  Intervenciones activas y progresivas en tu entorno real de vida.
+                </p>
+              </div>
+            </div>
+
+            <!-- ── Slide 5: Seguimiento ── -->
+            <div class="g4-slide" style="height:clamp(480px,65vh,680px)">
+              <img src="assets/paso-5.jpg"
+                   alt="Seguimiento" loading="lazy"
+                   class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0" style="background:rgba(11,13,16,.40)"></div>
+              <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(11,13,16,.08) 0%,rgba(11,13,16,.28) 55%,rgba(11,13,16,.90) 100%)"></div>
+              <div class="absolute inset-0 flex flex-col justify-end p-8 lg:p-14">
+                <div class="font-display font-bold select-none" aria-hidden="true"
+                     style="font-size:clamp(5rem,11vw,9rem);line-height:1;color:rgba(200,148,58,.11);margin-bottom:-.5rem">05</div>
+                <p class="eyebrow mb-3" style="font-size:.75rem;color:var(--gold-soft);letter-spacing:.22em">— Paso 05</p>
+                <h3 class="font-display font-bold leading-tight mb-3"
+                    style="font-size:clamp(1.6rem,3vw,2.5rem);color:var(--warm)">Seguimiento</h3>
+                <p class="text-base leading-relaxed" style="color:var(--bone-dim);max-width:540px">
+                  Medimos progreso, ajustamos el plan y celebramos cada logro contigo.
+                </p>
+              </div>
+            </div>
+
+          </div><!-- /g4-track -->
+        </div><!-- /clip div -->
+
+        <!-- Navigation arrows (positioned on the image area, not the dots) -->
+        <button id="g4-prev" class="g4-nav-btn prev" aria-label="Paso anterior">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l-6 6 6 6"/></svg>
+        </button>
+        <button id="g4-next" class="g4-nav-btn next" aria-label="Paso siguiente">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg>
+        </button>
+      </div><!-- /outer -->
+
+      <!-- Dot indicators -->
+      <div class="g4-dots" role="tablist" aria-label="Pasos del proceso">
+        <button class="g4-dot active" role="tab" aria-label="Paso 1" data-g4="0"></button>
+        <button class="g4-dot"        role="tab" aria-label="Paso 2" data-g4="1"></button>
+        <button class="g4-dot"        role="tab" aria-label="Paso 3" data-g4="2"></button>
+        <button class="g4-dot"        role="tab" aria-label="Paso 4" data-g4="3"></button>
+        <button class="g4-dot"        role="tab" aria-label="Paso 5" data-g4="4"></button>
       </div>
+    </div><!-- /g4-wrapper -->
 
-      <!-- Step 2 -->
-      <div class="glass rounded-2xl p-6 sr sr-d2">
-        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(42,122,130,.15)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal-soft)" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        </div>
-        <div class="font-display font-bold text-5xl mb-2" style="color:rgba(90,172,180,.1)">02</div>
-        <h3 class="font-display font-semibold text-base mb-2" style="color:var(--warm)">Fijación de Metas</h3>
-        <p class="text-xs leading-relaxed" style="color:var(--bone-dim)">Definimos objetivos SMART contigo, priorizando lo que más importa en tu vida diaria.</p>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="glass rounded-2xl p-6 sr sr-d3">
-        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(42,122,130,.15)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal-soft)" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-        </div>
-        <div class="font-display font-bold text-5xl mb-2" style="color:rgba(90,172,180,.1)">03</div>
-        <h3 class="font-display font-semibold text-base mb-2" style="color:var(--warm)">Plan Individualizado</h3>
-        <p class="text-xs leading-relaxed" style="color:var(--bone-dim)">Diseñamos un programa de intervención único, basado en evidencia científica.</p>
-      </div>
-
-      <!-- Step 4 -->
-      <div class="glass rounded-2xl p-6 sr sr-d4">
-        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(42,122,130,.15)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal-soft)" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-        </div>
-        <div class="font-display font-bold text-5xl mb-2" style="color:rgba(90,172,180,.1)">04</div>
-        <h3 class="font-display font-semibold text-base mb-2" style="color:var(--warm)">Sesiones Terapéuticas</h3>
-        <p class="text-xs leading-relaxed" style="color:var(--bone-dim)">Intervenciones activas y progresivas en tu entorno real de vida.</p>
-      </div>
-
-      <!-- Step 5 -->
-      <div class="glass rounded-2xl p-6 sr sr-d5">
-        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(200,148,58,.13)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-soft)" stroke-width="1.6"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        </div>
-        <div class="font-display font-bold text-5xl mb-2" style="color:rgba(200,148,58,.1)">05</div>
-        <h3 class="font-display font-semibold text-base mb-2" style="color:var(--warm)">Seguimiento</h3>
-        <p class="text-xs leading-relaxed" style="color:var(--bone-dim)">Medimos progreso, ajustamos el plan y celebramos cada logro contigo.</p>
-      </div>
-
-    </div>
   </div>
 </section>
 
@@ -1243,6 +1395,57 @@
   }, { threshold: 0.05 }).observe(document.getElementById('community'));
 
   window.addEventListener('resize', resize, { passive: true });
+
+  // ── Gallery4 Carousel ──
+  (function () {
+    const track = document.getElementById('g4-track');
+    if (!track) return;
+    const total  = track.children.length;
+    const dots   = document.querySelectorAll('.g4-dot');
+    let cur = 0, autoTimer, startX = 0;
+
+    function goTo(idx) {
+      cur = ((idx % total) + total) % total;
+      track.style.transform = `translateX(-${cur * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+    }
+
+    function resetTimer() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => goTo(cur + 1), 5500);
+    }
+
+    document.getElementById('g4-prev').addEventListener('click', () => { goTo(cur - 1); resetTimer(); });
+    document.getElementById('g4-next').addEventListener('click', () => { goTo(cur + 1); resetTimer(); });
+    dots.forEach(d => d.addEventListener('click', () => { goTo(+d.dataset.g4); resetTimer(); }));
+
+    track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend',   e => {
+      const dx = startX - e.changedTouches[0].clientX;
+      if (Math.abs(dx) > 50) { goTo(cur + (dx > 0 ? 1 : -1)); resetTimer(); }
+    });
+
+    track.parentElement.addEventListener('mouseenter', () => clearInterval(autoTimer));
+    track.parentElement.addEventListener('mouseleave', resetTimer);
+
+    goTo(0);
+    resetTimer();
+  }());
+</script>
+
+<!-- ════════════════════ FRAMER MOTION ════════════════════ -->
+<script type="module">
+  import { animate } from "https://cdn.jsdelivr.net/npm/framer-motion@11/+esm";
+
+  animate(
+    "#hero-title",
+    { opacity: 1, y: 0 },
+    {
+      duration: 1.05,
+      delay: 0.35,
+      ease: [0.22, 1, 0.36, 1]
+    }
+  );
 </script>
 
 </body>
